@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "tasks-app-expo",
-    "slug": "tasks-app-expo",
+    "name": "Gerenciador de Tarefas",
+    "slug": "tasks-app-arthurorange",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -13,7 +13,8 @@
       "backgroundColor": "#ffffff"
     },
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.arthurorange.taskapp"
     },
     "android": {
       "adaptiveIcon": {
@@ -21,7 +22,7 @@
         "backgroundColor": "#ffffff"
       },
       "edgeToEdgeEnabled": true,
-      "predictiveBackGestureEnabled": false
+      "package": "com.arthurorange.taskapp"
     },
     "web": {
       "favicon": "./assets/favicon.png"
