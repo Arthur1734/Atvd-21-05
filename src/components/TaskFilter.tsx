@@ -1,15 +1,12 @@
 import React from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import { colors } from '../styles/globalStyles';
+import { useFilter, useSetFilter, FilterType } from '../store/useTaskStore';
 
-export type FilterType = 'all' | 'completed' | 'pending';
+export default function TaskFilter() {
+  const currentFilter = useFilter();
+  const setFilter = useSetFilter();
 
-interface TaskFilterProps {
-  currentFilter: FilterType;
-  onFilterChange: (filter: FilterType) => void;
-}
-
-export default function TaskFilter({ currentFilter, onFilterChange }: TaskFilterProps) {
   const filters: { label: string; value: FilterType }[] = [
     { label: 'Todas', value: 'all' },
     { label: 'Concluidas', value: 'completed' },
@@ -29,7 +26,7 @@ export default function TaskFilter({ currentFilter, onFilterChange }: TaskFilter
                 backgroundColor: isActive ? colors.black : colors.white,
               },
             ]}
-            onPress={() => onFilterChange(f.value)}
+            onPress={() => setFilter(f.value)}
           >
             <Text
               style={[

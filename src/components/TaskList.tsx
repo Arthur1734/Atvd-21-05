@@ -1,14 +1,16 @@
 import React from 'react';
 import { View, Text, SectionList, StyleSheet } from 'react-native';
-import Task, { TaskItem } from './Task';
+import Task from './Task';
 import { colors } from '../styles/globalStyles';
+import { useFilteredTasks, TaskItem } from '../store/useTaskStore';
 
 interface TaskListProps {
-  tasks: TaskItem[];
   onTaskPress?: (task: TaskItem) => void;
 }
 
-export default function TaskList({ tasks, onTaskPress }: TaskListProps) {
+export default function TaskList({ onTaskPress }: TaskListProps) {
+  const tasks = useFilteredTasks();
+
   const concludedTasks = tasks.filter((t) => t.completed);
   const pendingTasks = tasks.filter((t) => !t.completed);
 
